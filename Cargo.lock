@@ -159,45 +159,45 @@ dependencies = [
 
 [[package]]
 name = "ldlt-bym"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "ldlt-checkers"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "ldlt-chess"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "ldlt-color-cube"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "ldlt-mines"
-version = "0.1.0"
+version = "0.1.3"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "ldlt-theseus"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "ldlt-ttt"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "ldlt-ttt-cli"
-version = "0.1.0"
+version = "0.1.3"
 dependencies = [
  "ldlt-ttt",
 ]
 
 [[package]]
 name = "ldlt-umpire"
-version = "0.1.0"
+version = "0.1.3"
 
 [[package]]
 name = "libc"

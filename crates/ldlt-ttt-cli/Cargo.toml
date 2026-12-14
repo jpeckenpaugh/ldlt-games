@@ -1,7 +1,7 @@
 [package]
 name = "ldlt-ttt-cli"
 description = "Terminal reference harness for the ldlt-ttt no_std match machine"
-version = "0.1.0"
+version = "0.1.3"
 edition = "2021"
 license = "MIT"
 authors = ["Jarad Peckenpaugh"]
