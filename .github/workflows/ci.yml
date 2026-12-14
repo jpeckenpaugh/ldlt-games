@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Build wasm32
+        run: cargo build --workspace --target wasm32-unknown-unknown
+      - name: Package verification
+        run: |
+          for c in ldlt-chess ldlt-checkers ldlt-mines ldlt-color-cube \
+                   ldlt-bym ldlt-theseus ldlt-umpire ldlt-ttt; do
+            cargo package -p "$c" --list
+            cargo package -p "$c"
+          done

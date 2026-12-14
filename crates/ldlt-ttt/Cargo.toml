@@ -1,0 +1,27 @@
+[package]
+name = "ldlt-ttt"
+description = "Deterministic no_std best-of-N tic-tac-toe state machine with a self-describing contract"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-ttt"
+readme = "README.md"
+keywords = ["tic-tac-toe", "state-machine", "no_std", "deterministic", "game-engine"]
+categories = ["game-engines", "no-std"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "examples/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_ttt"
+path = "src/lib.rs"
+
+[dependencies]

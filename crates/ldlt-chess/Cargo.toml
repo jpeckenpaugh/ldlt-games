@@ -1,0 +1,27 @@
+[package]
+name = "ldlt-chess"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Deterministic no_std chess state machine, move generator, and minimax search"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-chess"
+readme = "README.md"
+keywords = ["chess", "state-machine", "no_std", "minimax", "game-engine"]
+categories = ["game-engines", "no-std"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "examples/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_chess"
+path = "src/lib.rs"
+
+[dependencies]

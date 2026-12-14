@@ -1,0 +1,16 @@
+[package]
+name = "ldlt-ttt-cli"
+description = "Terminal reference harness for the ldlt-ttt no_std match machine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+publish = false
+
+[[bin]]
+name = "ttt"
+path = "src/main.rs"
+
+[dependencies]
+ldlt-ttt = { path = "../ldlt-ttt", version = "0.1.0" }

@@ -1,0 +1,27 @@
+[package]
+name = "ldlt-checkers"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Deterministic no_std English Draughts state machine and minimax engine"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-checkers"
+readme = "README.md"
+keywords = ["checkers", "draughts", "state-machine", "no_std", "minimax"]
+categories = ["game-engines", "no-std"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "examples/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_checkers"
+path = "src/lib.rs"
+
+[dependencies]

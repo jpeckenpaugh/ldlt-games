@@ -1,0 +1,28 @@
+[package]
+name = "ldlt-color-cube"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT OR Apache-2.0"
+description = "Deterministic no_std 3x3 colour-cube state machine with 18 face turns and RL surfaces"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-color-cube"
+readme = "README.md"
+keywords = ["puzzle", "cube", "no_std", "deterministic", "state-machine"]
+categories = ["no-std", "games", "algorithms"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "tests/fixtures/*.txt",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_color_cube"
+path = "src/lib.rs"
+
+[dependencies]

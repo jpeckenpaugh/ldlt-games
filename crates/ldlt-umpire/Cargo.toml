@@ -1,0 +1,25 @@
+[package]
+name = "ldlt-umpire"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Deterministic no_std UMPIRE RPS-0 authority: rules, AI, replay, canonical events"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-umpire"
+readme = "README.md"
+keywords = ["rock-paper-scissors", "game", "no_std", "deterministic", "state-machine"]
+categories = ["no-std", "games", "simulation"]
+include = [
+    "src/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_umpire"
+path = "src/lib.rs"
+
+[dependencies]

@@ -1,0 +1,30 @@
+[package]
+name = "ldlt-mines"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Deterministic no_std 8x8 Minesweeper state machine for reinforcement learning"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-mines"
+readme = "README.md"
+keywords = ["minesweeper", "reinforcement", "no_std", "bitboard", "deterministic"]
+categories = ["game-engines", "no-std", "science"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "examples/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_mines"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"

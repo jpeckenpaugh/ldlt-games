@@ -1,0 +1,26 @@
+[package]
+name = "ldlt-bym"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Deterministic no_std Byte-Y-Mice maze-chase engine"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-bym"
+readme = "README.md"
+keywords = ["maze", "game", "no_std", "deterministic", "engine"]
+categories = ["no-std", "games"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_bym"
+path = "src/lib.rs"
+
+[dependencies]
