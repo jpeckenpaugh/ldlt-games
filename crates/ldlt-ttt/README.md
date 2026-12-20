@@ -80,6 +80,33 @@ tiebreak|none
 actions|place,next_round,reset
 ```
 
+## Formal verification
+
+The repository includes a Lean 4 formal model and proof suite for this crate
+under `lean/ttt/` at the repository root. It proves:
+
+- round reachability invariants, exact rejection behavior, and transition
+  preservation
+- match invariants for best-of-N history, scoring, early clinch/draw,
+  alternating openers, reset, format validation, and bounds
+- optimal play from an empty single-round board is a draw (neither player can
+  force a win; the finite minimax check uses Lean's `native_decide`)
+- FNV-1a, contract fingerprint, and `Round`/`Game` state-hash parity with the
+  Rust implementation
+- Rust/Lean conformance over all 10,956 reachable single-round states (both
+  openers), state hashes, contract fingerprint, plus scripted match traces
+
+From the repository root:
+
+```sh
+make lean-check
+```
+
+See `lean/ttt/README.md` for module layout and proof details,
+`lean/README.md` for the verification index, and `lean/LESSONS.md` for the
+retrospective and rollout plan. The Lean project is repository verification
+tooling and is not part of the published crate package.
+
 ## Test
 
 ```sh

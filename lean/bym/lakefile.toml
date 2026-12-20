@@ -1,0 +1,10 @@
+name = "ldlt_bym_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltBym", "bym_conformance"]
+
+[[lean_lib]]
+name = "LdltBym"
+
+[[lean_exe]]
+name = "bym_conformance"
+root = "Main"

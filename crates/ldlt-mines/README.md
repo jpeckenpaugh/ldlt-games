@@ -75,6 +75,28 @@ Action { action_type: Reveal | Flag, cell: 0..63 }
 Rules { max_strikes }
 ```
 
+## Formal verification
+
+The repository includes a self-contained Lean 4 model and proof suite for this
+crate under `lean/mines/`:
+
+- `BoardInvariant` and transition preservation for construction, safe-first
+  relocation, cascade closure, strikes, terminal states, and wins
+- exact rejection/acceptance behavior, terminal absorption, action-mask
+  correctness, and observation consistency
+- Rust/Lean differential conformance across 456 seeded boards, all 2,081
+  0/1/2-bomb mask boards, 274,692 one-step transitions, and 13 scripted traces
+
+From the repository root:
+
+```sh
+make lean-check-mines
+```
+
+See `lean/mines/README.md` for layout, trust boundaries, and details. The Lean
+project is repository verification tooling and is not part of the published
+crate package.
+
 ## Testing
 
 ```sh

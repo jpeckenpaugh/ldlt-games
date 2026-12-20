@@ -8,6 +8,12 @@ state and hash on every host. The
 engines are intended to be embedded in firmware, browsers, and reinforcement
 learning harnesses, with presentation and solvers kept in separate crates.
 
+All eight game engines have Lean 4 formal models and proof suites under
+[`lean/`](lean/README.md): `ldlt-ttt`, `ldlt-mines`, `ldlt-umpire`,
+`ldlt-theseus`, `ldlt-bym`, `ldlt-color-cube`, `ldlt-checkers`, and
+`ldlt-chess`. They include rule/state invariants, game-theoretic or algebraic
+properties where applicable, and Rust/Lean differential conformance checks.
+
 | Crate | Game | Package |
 | --- | --- | --- |
 | `ldlt-chess` | Chess: full rules, legal move generation, alpha-beta minimax | `ldlt-chess` |
@@ -20,17 +26,11 @@ learning harnesses, with presentation and solvers kept in separate crates.
 | `ldlt-ttt` | Best-of-N tic-tac-toe with a self-describing contract and manual | `ldlt-ttt` |
 | `ldlt-ttt-cli` | Terminal reference harness for `ldlt-ttt` (bin `ttt`, not published) | `ldlt-ttt-cli` |
 
-## Licenses
-
-Licenses vary per crate. Each crate keeps its own license files, and its
-`Cargo.toml` `license` field is authoritative: `ldlt-chess`, `ldlt-checkers`,
-`ldlt-bym`, `ldlt-umpire`, `ldlt-ttt`, and `ldlt-ttt-cli` are MIT, while
-`ldlt-mines`, `ldlt-color-cube`, and `ldlt-theseus` are MIT OR Apache-2.0.
-
 ## Build and test
 
 The workspace targets Rust stable. Library crates are `no_std`; the CLI is a
-normal binary.
+normal binary. The Lean projects additionally require a Lean 4 toolchain (managed by
+`elan`; each project has a pinned `lean-toolchain`).
 
 ```sh
 cargo fmt --all --check
@@ -47,6 +47,60 @@ cargo test --workspace --release
 cargo test -p ldlt-mines --release -- --ignored
 ```
 
+## Formal verification
+
+The `lean/` tree contains self-contained Lean 4 verification projects for all
+eight engines, each pinned to `leanprover/lean4:v4.37.1` via `lean-toolchain` and
+using Lean core without Mathlib:
+
+| Engine | Lean project | Focus | Rust/Lean conformance |
+| --- | --- | --- | --- |
+| `ldlt-ttt` | `lean/ttt/` | Round/Game invariants, exact rejections, FNV-1a and contract/state-hash parity, minimax draw theorem | Exhaustive 10,956 reachable single-round states (both openers), scripted match/API traces, hashes and contract fingerprint |
+| `ldlt-mines` | `lean/mines/` | Bitboard construction, safe-first relocation, cascade, strikes, terminal/win invariants, action mask and observation consistency | 456 seeded boards, all 2,081 0/1/2-bomb mask boards, 274,692 one-step transitions, 13 scripted traces |
+| `ldlt-umpire` | `lean/umpire/` | Authority state, intents, scoring, phases, seeded AI, event ordering, journal ring, wire parser, frozen contract | Bounded exhaustive walk (174 states, 3,306 transitions), 80 wire parse cases, 11 transcripts, AI/FNV/contract vectors |
+| `ldlt-theseus` | `lean/theseus/` | Maze/wall/relay-memory invariants, explore/goal/timeout transitions, autopilot/policy/random determinism, observations | Exhaustive one-step families across mazes/modes/turns/entry-lock/timeouts, 150 random-policy vectors, SplitMix vectors, 22 scripted traces |
+| `ldlt-bym` | `lean/bym/` | 15×19 grid/ASCII construction, pickups/timers, creature AIs, friendly/hostile rules, lives/win/lose invariants | Seeded RNG vectors, 23 full-state scripted traces, reset/seed checks, 4,389 bounded exhaustive depth-3 transitions |
+| `ldlt-color-cube` | `lean/color-cube/` | Cubie/facelet validity, colour conservation, move inverse/order laws, coordinates, notation, SplitMix/slice/scramble laws | 18 moves on 8 states, exhaustive move sequences lengths 1–3 (6,174 lines), coordinate/notation/scramble/observation fixtures |
+| `ldlt-checkers` | `lean/checkers/` | Board/piece invariants, geometry, mandatory captures, multi-jump continuation, crowning, counters/status/hash, legal move soundness/completeness | 10,240 ordered transitions, 8 traces, fixtures; perft initial depths 1–5: 7, 49, 302, 1,469, 7,361 |
+| `ldlt-chess` | `lean/chess/` | Board/piece bounds, unique kings, `StateInv`, legal move king safety, castling/en-passant/promotion/status, exact rejects | 19 FEN/default listings, 28 perft lines across 10 fixtures (initial depth 4 = 197,281; Kiwipete depth 3 = 97,862), 7 games, 11 apply cases, 3 exhaustive tree digests |
+
+Core rule and invariant proofs are kernel-checked. The `ldlt-ttt` finite golden
+hash and minimax checks use `native_decide` as a documented finite-check
+boundary; the other seven projects have no `native_decide` or added axioms.
+Differential conformance is L2 evidence, not a machine-checked Rust refinement
+proof.
+
+Run all proof builds, metadata guards, conformance checks, and standalone
+conformance lints from the repository root:
+
+```sh
+make lean-check          # metadata guards + all eight engines
+make lean-check-ttt
+make lean-check-mines
+make lean-check-umpire
+make lean-check-theseus
+make lean-check-bym
+make lean-check-color-cube
+make lean-check-checkers
+make lean-check-chess
+make lean-meta-check            # toolchains, no sorry/admit, native_decide report
+make lean-conformance-lint      # fmt + clippy for standalone conformance crates
+make lean-report                # optional report + Lean source archive in target/
+```
+
+Each engine target builds the Lean library/conformance executable, builds the
+standalone Rust conformance oracle, and byte-diffs their outputs. CI runs
+`make lean-check` and `make lean-conformance-lint` on pushes and pull requests.
+The Lean projects are repository verification tooling and are not included in
+the published crates; an optional `lean-verification-report.yml` workflow can
+upload a summary/source archive on manual dispatch or release.
+
+See [`lean/README.md`](lean/README.md) for the verification index,
+[`lean/ttt/README.md`](lean/ttt/README.md) for the TTT details,
+[`lean/TRUST.md`](lean/TRUST.md) for trust boundaries, and
+[`lean/LESSONS.md`](lean/LESSONS.md) for the retrospective and remaining
+roadmap.
+
 ## Package verification
 
 Only the eight library crates are publishable; `ldlt-ttt-cli` sets
@@ -62,9 +116,27 @@ done
 The `Makefile` wraps the same commands CI runs:
 
 ```sh
-make check
+make check          # test + lint + lean-check + lean-conformance-lint
 make test
 make lint
 make wasm
 make package-check
+make lean-check
+make lean-check-ttt
+make lean-check-mines
+make lean-check-umpire
+make lean-check-theseus
+make lean-check-bym
+make lean-check-color-cube
+make lean-check-checkers
+make lean-check-chess
+make lean-meta-check
+make lean-conformance-lint
 ```
+
+## Licenses
+
+Licenses vary per crate. Each crate keeps its own license files, and its
+`Cargo.toml` `license` field is authoritative: `ldlt-chess`, `ldlt-checkers`,
+`ldlt-bym`, `ldlt-umpire`, `ldlt-ttt`, and `ldlt-ttt-cli` are MIT, while
+`ldlt-mines`, `ldlt-color-cube`, and `ldlt-theseus` are MIT OR Apache-2.0.

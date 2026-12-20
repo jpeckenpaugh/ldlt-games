@@ -1,0 +1,10 @@
+name = "ldlt_color_cube_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltColorCube", "color_cube_conformance"]
+
+[[lean_lib]]
+name = "LdltColorCube"
+
+[[lean_exe]]
+name = "color_cube_conformance"
+root = "Main"

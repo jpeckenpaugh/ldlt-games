@@ -1,0 +1,10 @@
+[package]
+name = "theseus_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-theseus = { path = "../../../crates/ldlt-theseus" }

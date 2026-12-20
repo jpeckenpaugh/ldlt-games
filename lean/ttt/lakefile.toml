@@ -1,0 +1,10 @@
+name = "ldlt_ttt_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltTtt"]
+
+[[lean_lib]]
+name = "LdltTtt"
+
+[[lean_exe]]
+name = "ttt_conformance"
+root = "Main"

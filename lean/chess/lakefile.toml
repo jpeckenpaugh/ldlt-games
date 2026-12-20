@@ -1,0 +1,10 @@
+name = "ldlt_chess_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltChess", "chess_conformance"]
+
+[[lean_lib]]
+name = "LdltChess"
+
+[[lean_exe]]
+name = "chess_conformance"
+root = "Main"

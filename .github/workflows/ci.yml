@@ -33,3 +33,28 @@ jobs:
             cargo package -p "$c" --list
             cargo package -p "$c"
           done
+      - name: Cache Lean toolchain and build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean/ttt/.lake
+            lean/mines/.lake
+            lean/umpire/.lake
+            lean/theseus/.lake
+            lean/bym/.lake
+            lean/color-cube/.lake
+            lean/checkers/.lake
+            lean/chess/.lake
+          key: ${{ runner.os }}-lean-${{ hashFiles('lean/**/lean-toolchain', 'lean/**/lakefile.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-
+      - name: Install Lean (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Standalone conformance lint
+        run: make lean-conformance-lint
+      - name: Lean proofs and Rust/Lean conformance
+        run: make lean-check

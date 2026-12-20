@@ -1,0 +1,10 @@
+name = "ldlt_mines_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltMines", "mines_conformance"]
+
+[[lean_lib]]
+name = "LdltMines"
+
+[[lean_exe]]
+name = "mines_conformance"
+root = "Main"

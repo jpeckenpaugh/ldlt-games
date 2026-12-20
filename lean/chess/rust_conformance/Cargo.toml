@@ -1,0 +1,10 @@
+[package]
+name = "chess_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-chess = { path = "../../../crates/ldlt-chess" }

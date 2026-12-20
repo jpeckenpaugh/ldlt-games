@@ -69,3 +69,30 @@ rule, actions, and rejections.
 
 The same configured round count plus ordered action transcript produces the
 same board, score, status, and hash on every host.
+
+## Formal model (`lean/`)
+
+The repository carries a Lean 4 model of this architecture alongside the Rust
+crate:
+
+| Lean file | Mirrors | Main results |
+| --- | --- | --- |
+| `lean/ttt/LdltTtt/Round.lean` | `Round` / `src/round.rs` | Reachability invariant (`RoundInvariantFrom`) preserved by `place`; legal-move characterization; exact rejection reasons |
+| `lean/ttt/LdltTtt/Game.lean` | `Game` / `src/game.rs` | `GameInvariant` preserved by `apply`; completed-prefix history, score totals, early clinch/draw semantics, alternating opener, reset/format, and bounds |
+| `lean/ttt/LdltTtt/Hash.lean` | `hash.rs` / contract / state hashes | FNV-1a structural laws and vectors; contract fingerprint golden value; `Round`/`Game` hash serialization congruence, determinism, winning-line irrelevance, and field sensitivity |
+| `lean/ttt/LdltTtt/GameTheory.lean` | single-round game tree | Bitboard minimax evaluator; optimal play from an empty board is a draw and neither player can force a win |
+| `lean/Main.lean` | canonical state/transition oracle | Serializes every reachable single-round state/transition and scripted match traces |
+| `lean/ttt/rust_conformance/` | actual Rust crate | Produces the same oracle directly from `ldlt-ttt` |
+
+`lean/ttt/check_conformance.sh` (wrapped by `make lean-check-ttt`) compares the Lean
+and Rust oracles over the exhaustive single-round transition graph for both
+openers (10,956 states), contract fingerprint, state hashes, and scripted
+best-of-N traces covering rejects, reset, format validation, and derived
+getters. CI runs all Lean checks via `make lean-check` on pushes and pull
+requests.
+The game-theoretic minimax computation uses Lean's `native_decide`; all
+state-machine and match invariants are checked by the Lean kernel.
+
+See `lean/ttt/README.md` for commands and proof details, `lean/README.md` for
+the verification index, `lean/TRUST.md` for the cross-engine trust-boundary
+registry, and `lean/LESSONS.md` for the retrospective and roadmap.

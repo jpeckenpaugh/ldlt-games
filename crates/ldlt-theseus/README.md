@@ -47,6 +47,29 @@ assert_eq!(mouse.status(), Status::Solved);
 The crate is dependency-free at runtime, `#![no_std]`, allocation-free, and
 `#![forbid(unsafe_code)]`.
 
+## Formal verification
+
+The repository includes a self-contained Lean 4 model and proof suite under
+`lean/theseus/`, with kernel-checked proofs and no added axioms:
+
+- maze/wall masks and boundary invariants, relay-memory updates, explore/goal
+  mode and entry-lock behavior, timeout and autopilot/policy/random determinism
+- exact bump/success memory equations, goal/run counters, observations, action
+  masks, and state keys
+- Rust/Lean differential conformance over exhaustive one-step families across
+  mazes/modes/turns/entry-lock/timeouts, random-policy and SplitMix vectors,
+  and scripted traces
+
+From the repository root:
+
+```sh
+make lean-check-theseus
+```
+
+See `lean/theseus/README.md` for layout, scope, and trust boundaries. The Lean
+project is repository verification tooling and is not part of the published
+crate package.
+
 ## Testing
 
 ```sh

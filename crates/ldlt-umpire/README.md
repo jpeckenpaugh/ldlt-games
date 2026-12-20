@@ -59,6 +59,33 @@ Authority = State + EventJournal
 The core is `#![cfg_attr(not(test), no_std)]` and
 `#![forbid(unsafe_code)]`.
 
+## Formal verification
+
+The repository includes a self-contained Lean 4 model and proof suite for the
+RPS-0 authority under `lean/umpire/`, with kernel-checked proofs and no added
+axioms:
+
+- authority `State.Inv` and preservation for Idle, Playing, and MatchOver
+- exact rejection/transition semantics, event ordering/counts, reset behavior
+- seeded SplitMix64 AI in-range/determinism proofs
+- bounded journal ring capacity/overwrite/reconstruction and authority
+  journalling/observer-only properties
+- frozen ABI v2 contract/manifest/help/manual/fingerprint and wire parser parity
+
+Rust/Lean conformance covers a bounded exhaustive walk (174 states, 3,306
+transitions), 80 wire parse cases, 11 authority transcripts, journal overflow,
+snapshots/restores, AI/FNV/contract vectors, and canonical rendering.
+
+From the repository root:
+
+```sh
+make lean-check-umpire
+```
+
+See `lean/umpire/README.md` for layout, scope, and trust boundaries. The Lean
+project is repository verification tooling and is not part of the published
+crate package.
+
 ## Testing
 
 ```sh

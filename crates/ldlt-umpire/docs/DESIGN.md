@@ -227,3 +227,21 @@ adapter-level golden test.
 
 Those are later trust/environment layers. RPS-0 is the authority/adapter/
 conformance proof.
+
+## Formal model and conformance
+
+The repository also carries a Lean 4 formalization under `lean/umpire/`:
+
+- `Umpire/State.lean`, `Umpire/Types.lean`, `Umpire/Wire.lean`,
+  `Umpire/Ai.lean`, `Umpire/Journal.lean`, `Umpire/Authority.lean`,
+  `Umpire/Contract.lean`, and `Umpire/Parse.lean` mirror the authority core,
+  AI PRF, canonical wire/JSONL handling, journal ring, contract bytes, and
+  parser policy.
+- `Umpire/Proofs.lean` contains kernel-checked invariant, transition/rejection,
+  event-order, journal, authority-reset, and AI-determinism proofs.
+- `Main.lean` and `rust_conformance/` independently generate and byte-diff the
+  conformance report (`make lean-check-umpire`): bounded exhaustive state walk,
+  parse cases, transcripts, journal overflow, snapshot/restore, and vectors.
+
+This is differential conformance (L2), not a machine-checked Rust refinement
+theorem; see `lean/umpire/README.md` for scope and trust boundaries.

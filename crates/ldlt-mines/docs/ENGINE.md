@@ -73,3 +73,20 @@ operations in game logic, so a seed fully determines the board across targets
 - **Tiered verification.** The default suite covers all 1- and 2-bomb boards,
   samples 3–10, and CI enumerates 4/5/6-bomb families in full. See
   [Testing](TESTING.md).
+
+## Formal model and conformance
+
+The repository contains a Lean 4 project for this engine under `lean/mines/`:
+
+- `lean/mines/LdltMines/Core.lean` mirrors the bitboard state, SplitMix64
+  construction, `from_mine_mask`, safe-first relocation, cascade, `step`,
+  observation encoding, and action mask.
+- `lean/mines/LdltMines/Invariant.lean` proves `BoardInvariant`, transition
+  preservation, exact rejection/acceptance behavior, terminal absorption,
+  action-mask and observation theorems, and reachable-state corollaries.
+- `lean/mines/Main.lean` and `lean/mines/rust_conformance/` independently
+  generate and compare exhaustive small-mask transitions, seeded boards, and
+  scripted traces via `make lean-check-mines`.
+
+The conformance check is differential (L2), not a machine-checked Rust
+refinement theorem; see `lean/mines/README.md` for scope and trust boundaries.

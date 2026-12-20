@@ -59,6 +59,31 @@ cube.write_canonical_mask(None, &mut mask);
 The crate is `#![no_std]`, has no dependencies, and is
 `#![forbid(unsafe_code)]`.
 
+## Formal verification
+
+The repository includes a self-contained Lean 4 model and proof suite under
+`lean/color-cube/`, with kernel-checked proofs and no added axioms:
+
+- cubie/facelet validity, colour conservation, inverse cancellation and
+  order-four laws for all 18 moves, solved-state characterization
+- coordinates (twist/flip/slice bounds and round-trips), Singmaster notation
+  parse/format round-trips, SplitMix64/seeded-state validity, and scramble
+  length/replay/validity/canonical-pruning laws
+- Rust/Lean differential conformance over exhaustive move sequences lengths
+  1–3, move laws, coordinate/notation/scramble/observation fixtures, and
+  seeded corpora
+
+From the repository root:
+
+```sh
+make lean-check-color-cube
+```
+
+See `lean/color-cube/README.md` for layout, scope, and trust boundaries
+(including bounded rejection fuels and non-claims about full group-theoretic
+completeness). The Lean project is repository verification tooling and is not
+part of the published crate package.
+
 ## Testing
 
 ```sh

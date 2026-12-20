@@ -62,6 +62,29 @@ random draws.
 The crate is `#![no_std]`, uses `alloc` only for its own test harness, and is
 `#![forbid(unsafe_code)]`.
 
+## Formal verification
+
+The repository includes a self-contained Lean 4 model and proof suite under
+`lean/bym/`, with kernel-checked proofs and no added axioms:
+
+- 15×19 grid/ASCII construction, `Inv`/`WalkInv` reachability and preservation
+  for pickups, timers, all creature AIs, friendly/hostile contacts, lives,
+  terminal states, and event bounds
+- exact friendly-rule characterizations, timer equations, blocked/out-of-range
+  behavior, terminal absorption, and deterministic properties
+- Rust/Lean differential conformance over seeded RNG vectors, 23 full-state
+  traces, reset/seed checks, and 4,389 bounded exhaustive depth-3 transitions
+
+From the repository root:
+
+```sh
+make lean-check-bym
+```
+
+See `lean/bym/README.md` for layout, explicit abstractions/trust boundaries,
+and details. The Lean project is repository verification tooling and is not
+part of the published crate package.
+
 ## Testing
 
 ```sh

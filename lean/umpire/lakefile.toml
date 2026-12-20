@@ -1,0 +1,10 @@
+name = "ldlt_umpire_proofs"
+version = "0.1.0"
+defaultTargets = ["Umpire"]
+
+[[lean_lib]]
+name = "Umpire"
+
+[[lean_exe]]
+name = "umpire_conformance"
+root = "Main"

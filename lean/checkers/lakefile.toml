@@ -1,0 +1,10 @@
+name = "ldlt_checkers_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltCheckers", "checkers_conformance"]
+
+[[lean_lib]]
+name = "LdltCheckers"
+
+[[lean_exe]]
+name = "checkers_conformance"
+root = "Main"

@@ -765,6 +765,28 @@ Non-gating benchmarks (criterion or a simple CLI timing mode):
 
 ---
 
+## 12a. Formal verification
+
+The repository carries a Lean 4 model and proof suite for this crate under
+`lean/color-cube/`:
+
+- cubie/facelet validity, colour conservation, 18-move inverse/order laws,
+  solved-state characterization, coordinate bounds/round-trips, notation
+  round-trips, and seeded/scramble determinism/validity theorems
+- finite transition-table/unranking facts checked in the Lean kernel and no
+  `native_decide`/added axioms
+- Rust/Lean differential conformance over exhaustive short move sequences
+  (lengths 1–3), coordinates, notation, seeds, scrambles, and observations
+  via `make lean-check-color-cube`
+
+Explicit non-claims and trust boundaries (bounded rejection fuel, raw slice
+setter validity, full group-theoretic completeness, non-ASCII notation edge
+cases, float bit patterns) are documented in `lean/color-cube/README.md`.
+The Lean project is repository verification tooling and is not part of the
+published crate package.
+
+---
+
 ## 13. CI / build scripts
 
 `scripts/check.sh` (mirror `mine-sm`, readable summary, non-zero exit on

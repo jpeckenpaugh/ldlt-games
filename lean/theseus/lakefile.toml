@@ -1,0 +1,10 @@
+name = "ldlt_theseus_proofs"
+version = "0.1.0"
+defaultTargets = ["Theseus", "theseus_conformance"]
+
+[[lean_lib]]
+name = "Theseus"
+
+[[lean_exe]]
+name = "theseus_conformance"
+root = "Main"

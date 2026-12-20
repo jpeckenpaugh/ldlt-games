@@ -36,6 +36,32 @@ assert_eq!(state.turn, PLAYER_RED);
 assert!(!state.legal_moves().is_empty());
 ```
 
+## Formal verification
+
+The repository includes a self-contained Lean 4 model and proof suite under
+`lean/checkers/`, with kernel-checked proofs and no added axioms:
+
+- geometry/coordinate bounds, piece counts, board-count updates, mandatory
+  captures, multi-jump continuation locks, crowning, counters, terminal/status
+  consistency, hash, and evaluation perspective
+- legal move soundness and completeness (completeness conditional on the
+  reachable `playerCount ≤ 12` bound), exact transition/rejection behavior,
+  and reachability invariant preservation
+- Rust/Lean differential conformance over 10,240 ordered `(from,to)`
+  transitions, terminal/eval/geometry fixtures, scripted traces, and perft
+  from initial through depth 5 (`7, 49, 302, 1,469, 7,361`)
+
+Search/minimax/AI selection are outside the Lean model scope. From the
+repository root:
+
+```sh
+make lean-check-checkers
+```
+
+See `lean/checkers/README.md` for layout, coverage, and trust boundaries. The
+Lean project is repository verification tooling and is not part of the
+published crate package.
+
 ## Testing
 
 ```sh
