@@ -1,0 +1,27 @@
+[package]
+name = "ldlt-dice"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+description = "Deterministic no_std dice pools, fixed-capacity roll results, and scripted replay"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-dice"
+readme = "README.md"
+keywords = ["dice", "rng", "no_std", "deterministic", "tabletop"]
+categories = ["no-std", "games", "game-development"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_dice"
+path = "src/lib.rs"
+
+[dependencies]
+ldlt-rng = { path = "../ldlt-rng", version = "0.1.0" }

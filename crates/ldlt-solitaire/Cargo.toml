@@ -1,0 +1,29 @@
+[package]
+name = "ldlt-solitaire"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+description = "Deterministic no_std Klondike solitaire state machine"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-solitaire"
+readme = "README.md"
+keywords = ["solitaire", "klondike", "cards", "no_std", "state-machine"]
+categories = ["game-engines", "no-std"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "examples/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_solitaire"
+path = "src/lib.rs"
+
+[dependencies]
+ldlt-cards = { path = "../ldlt-cards", version = "0.1.0" }
+ldlt-rng = { path = "../ldlt-rng", version = "0.1.0" }

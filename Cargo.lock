@@ -158,8 +158,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "ldlt-blackjack"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
+]
+
+[[package]]
 name = "ldlt-bym"
 version = "0.1.3"
+
+[[package]]
+name = "ldlt-cards"
+version = "0.1.0"
+dependencies = [
+ "ldlt-rng",
+]
 
 [[package]]
 name = "ldlt-checkers"
@@ -174,10 +189,69 @@ name = "ldlt-color-cube"
 version = "0.1.3"
 
 [[package]]
+name = "ldlt-cribbage"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
+]
+
+[[package]]
+name = "ldlt-dice"
+version = "0.1.0"
+dependencies = [
+ "ldlt-rng",
+]
+
+[[package]]
+name = "ldlt-euchre"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
+]
+
+[[package]]
+name = "ldlt-hearts"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
+]
+
+[[package]]
 name = "ldlt-mines"
 version = "0.1.3"
 dependencies = [
  "proptest",
+]
+
+[[package]]
+name = "ldlt-poker"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
+]
+
+[[package]]
+name = "ldlt-rng"
+version = "0.1.0"
+
+[[package]]
+name = "ldlt-solitaire"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
+]
+
+[[package]]
+name = "ldlt-spades"
+version = "0.1.0"
+dependencies = [
+ "ldlt-cards",
+ "ldlt-rng",
 ]
 
 [[package]]

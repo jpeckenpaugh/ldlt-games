@@ -2,7 +2,10 @@ SHELL := /bin/sh
 CARGO ?= cargo
 
 CRATES := ldlt-chess ldlt-checkers ldlt-mines ldlt-color-cube \
-          ldlt-bym ldlt-theseus ldlt-umpire ldlt-ttt
+          ldlt-bym ldlt-theseus ldlt-umpire ldlt-ttt \
+          ldlt-rng ldlt-cards ldlt-dice \
+          ldlt-solitaire ldlt-blackjack ldlt-euchre ldlt-poker \
+          ldlt-hearts ldlt-spades ldlt-cribbage
 
 LEAN_ENGINES := ttt mines umpire theseus bym color-cube checkers chess
 
@@ -17,7 +20,7 @@ help:
 	  '  make fmt-check      verify formatting' \
 	  '  make clippy         clippy with warnings denied' \
 	  '  make wasm           build workspace for wasm32-unknown-unknown' \
-	  '  make package-check  package --list for the eight library crates' \
+	  '  make package-check  package --list for the library crates' \
 	  '  make lean-check     metadata checks + all Lean proofs/conformance' \
 	  '  make lean-meta-check toolchain consistency + no sorry/admit + native_decide report' \
 	  '  make lean-conformance-lint fmt + clippy for standalone Rust conformance crates' \

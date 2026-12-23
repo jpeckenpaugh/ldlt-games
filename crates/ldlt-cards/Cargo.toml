@@ -1,0 +1,27 @@
+[package]
+name = "ldlt-cards"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+description = "Deterministic no_std playing-card primitives, 52-bit sets, and decks with seeded shuffling"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-cards"
+readme = "README.md"
+keywords = ["cards", "playing-cards", "deck", "no_std", "shuffle"]
+categories = ["no-std", "games", "game-development"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_cards"
+path = "src/lib.rs"
+
+[dependencies]
+ldlt-rng = { path = "../ldlt-rng", version = "0.1.0" }

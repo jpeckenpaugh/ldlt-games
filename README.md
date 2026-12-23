@@ -1,18 +1,19 @@
 # ldlt-games
 
-A collection of deterministic `no_std` rule engines for classic games and
-puzzles. Most are allocation-free; `ldlt-bym` requires `alloc`. Each crate owns
-the rules and state transitions for one game — no I/O, no wall clock, and no
-ambient randomness — so a given action transcript always produces the same
-state and hash on every host. The
-engines are intended to be embedded in firmware, browsers, and reinforcement
-learning harnesses, with presentation and solvers kept in separate crates.
+A collection of deterministic `no_std` rule engines for classic games, card
+games, and puzzles. Most are allocation-free; `ldlt-bym` requires `alloc`. Each
+crate owns the rules and state transitions for one game — no I/O, no wall
+clock, and no ambient randomness — so a given action transcript always produces
+the same state and hash on every host. The engines are intended to be embedded
+in firmware, browsers, and reinforcement learning harnesses, with presentation
+and solvers kept in separate crates.
 
-All eight game engines have Lean 4 formal models and proof suites under
-[`lean/`](lean/README.md): `ldlt-ttt`, `ldlt-mines`, `ldlt-umpire`,
+The original eight game engines have Lean 4 formal models and proof suites
+under [`lean/`](lean/README.md): `ldlt-ttt`, `ldlt-mines`, `ldlt-umpire`,
 `ldlt-theseus`, `ldlt-bym`, `ldlt-color-cube`, `ldlt-checkers`, and
 `ldlt-chess`. They include rule/state invariants, game-theoretic or algebraic
 properties where applicable, and Rust/Lean differential conformance checks.
+The newer card and tabletop crates do not have Lean models yet.
 
 | Crate | Game | Package |
 | --- | --- | --- |
@@ -25,6 +26,26 @@ properties where applicable, and Rust/Lean differential conformance checks.
 | `ldlt-umpire` | UMPIRE RPS-0: rules, AI, replay, and canonical events | `ldlt-umpire` |
 | `ldlt-ttt` | Best-of-N tic-tac-toe with a self-describing contract and manual | `ldlt-ttt` |
 | `ldlt-ttt-cli` | Terminal reference harness for `ldlt-ttt` (bin `ttt`, not published) | `ldlt-ttt-cli` |
+
+### Card and tabletop primitives
+
+| Crate | Purpose |
+| --- | --- |
+| `ldlt-rng` | Deterministic SplitMix64 generator and unbiased bounded sampling |
+| `ldlt-cards` | Cards, suits/ranks, card bitsets, fixed-capacity decks, and seeded Fisher–Yates shuffle |
+| `ldlt-dice` | Dice pools, fixed-capacity rolls, and scripted replay rolls |
+
+### Card games
+
+| Crate | Game |
+| --- | --- |
+| `ldlt-solitaire` | Klondike solitaire with Draw 1 / Draw 3, tableau runs, foundations, and unlimited recycling |
+| `ldlt-blackjack` | Single-player Blackjack vs dealer with 1–8 deck shoes, S17/H17, double-down, and masked player views |
+| `ldlt-euchre` | Four-seat partnership Euchre with bidding, bowers, tricks, scoring, and masked views |
+| `ldlt-poker` | Heads-up fixed-limit Texas Hold'em with blinds, four streets, all-in runouts, and a 5-of-7 hand evaluator |
+| `ldlt-hearts` | Four-player Hearts with rotating passing, hearts-broken rules, trick play, and shooting the moon |
+| `ldlt-spades` | Four-player partnership Spades with bidding, nil, bags, trump play, and contract scoring |
+| `ldlt-cribbage` | Two-player Cribbage with discard/crib, pegging, hand and crib scoring, and match play to 121 |
 
 ## Build and test
 
@@ -103,12 +124,15 @@ roadmap.
 
 ## Package verification
 
-Only the eight library crates are publishable; `ldlt-ttt-cli` sets
-`publish = false`. Verify a crate's published file set with:
+The library crates are publishable; `ldlt-ttt-cli` sets `publish = false`.
+Verify a crate's published file set with:
 
 ```sh
 for c in ldlt-chess ldlt-checkers ldlt-mines ldlt-color-cube \
-         ldlt-bym ldlt-theseus ldlt-umpire ldlt-ttt; do
+         ldlt-bym ldlt-theseus ldlt-umpire ldlt-ttt \
+         ldlt-rng ldlt-cards ldlt-dice \
+         ldlt-solitaire ldlt-blackjack ldlt-euchre ldlt-poker \
+         ldlt-hearts ldlt-spades ldlt-cribbage; do
   cargo package -p "$c" --list
 done
 ```

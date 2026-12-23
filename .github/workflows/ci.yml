@@ -33,6 +33,13 @@ jobs:
             cargo package -p "$c" --list
             cargo package -p "$c"
           done
+          # New tabletop crates package-verify once their path dependencies
+          # are published to crates.io; until then check their file sets.
+          for c in ldlt-rng ldlt-cards ldlt-dice \
+                   ldlt-solitaire ldlt-blackjack ldlt-euchre ldlt-poker \
+                   ldlt-hearts ldlt-spades ldlt-cribbage; do
+            cargo package -p "$c" --list
+          done
       - name: Cache Lean toolchain and build
         uses: actions/cache@v4
         with:

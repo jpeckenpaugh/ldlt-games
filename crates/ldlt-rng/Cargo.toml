@@ -1,0 +1,26 @@
+[package]
+name = "ldlt-rng"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+description = "Deterministic no_std SplitMix64 generator with unbiased bounded sampling"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-rng"
+readme = "README.md"
+keywords = ["rng", "prng", "splitmix64", "no_std", "deterministic"]
+categories = ["no-std", "algorithms", "game-development"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_rng"
+path = "src/lib.rs"
+
+[dependencies]

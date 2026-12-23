@@ -1,0 +1,28 @@
+[package]
+name = "ldlt-euchre"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+description = "Deterministic no_std Euchre rules, seeded dealing, masked views, and state hashing"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-euchre"
+readme = "README.md"
+keywords = ["euchre", "cards", "game-engine", "no_std", "deterministic"]
+categories = ["no-std", "games", "game-development"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_euchre"
+path = "src/lib.rs"
+
+[dependencies]
+ldlt-cards = { path = "../ldlt-cards", version = "0.1.0" }
+ldlt-rng = { path = "../ldlt-rng", version = "0.1.0" }

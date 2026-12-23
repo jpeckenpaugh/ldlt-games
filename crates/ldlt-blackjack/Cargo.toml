@@ -1,0 +1,29 @@
+[package]
+name = "ldlt-blackjack"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+authors = ["Jarad Peckenpaugh"]
+description = "Deterministic no_std single-player Blackjack rules engine with seeded multi-deck shoes"
+repository = "https://github.com/jpeckenpaugh/ldlt-games"
+documentation = "https://docs.rs/ldlt-blackjack"
+readme = "README.md"
+keywords = ["blackjack", "cards", "state-machine", "no_std", "deterministic"]
+categories = ["game-engines", "no-std"]
+include = [
+    "src/**/*.rs",
+    "tests/**/*.rs",
+    "docs/**/*.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_blackjack"
+path = "src/lib.rs"
+
+[dependencies]
+ldlt-cards = { path = "../ldlt-cards", version = "0.1.0" }
+ldlt-rng = { path = "../ldlt-rng", version = "0.1.0" }
