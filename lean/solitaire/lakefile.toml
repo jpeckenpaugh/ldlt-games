@@ -1,0 +1,10 @@
+name = "ldlt_solitaire_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltSolitaire", "solitaire_conformance"]
+
+[[lean_lib]]
+name = "LdltSolitaire"
+
+[[lean_exe]]
+name = "solitaire_conformance"
+root = "Main"

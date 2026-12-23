@@ -1,0 +1,11 @@
+[package]
+name = "euchre_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-euchre = { path = "../../../crates/ldlt-euchre" }
+ldlt-cards = { path = "../../../crates/ldlt-cards" }

@@ -53,6 +53,16 @@ jobs:
             lean/color-cube/.lake
             lean/checkers/.lake
             lean/chess/.lake
+            lean/rng/.lake
+            lean/cards/.lake
+            lean/dice/.lake
+            lean/solitaire/.lake
+            lean/blackjack/.lake
+            lean/euchre/.lake
+            lean/poker/.lake
+            lean/hearts/.lake
+            lean/spades/.lake
+            lean/cribbage/.lake
           key: ${{ runner.os }}-lean-${{ hashFiles('lean/**/lean-toolchain', 'lean/**/lakefile.toml') }}
           restore-keys: |
             ${{ runner.os }}-lean-

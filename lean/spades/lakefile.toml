@@ -1,0 +1,10 @@
+name = "ldlt_spades_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltSpades", "spades_conformance"]
+
+[[lean_lib]]
+name = "LdltSpades"
+
+[[lean_exe]]
+name = "spades_conformance"
+root = "Main"

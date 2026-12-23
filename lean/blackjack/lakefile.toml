@@ -1,0 +1,10 @@
+name = "ldlt_blackjack_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltBlackjack", "blackjack_conformance"]
+
+[[lean_lib]]
+name = "LdltBlackjack"
+
+[[lean_exe]]
+name = "blackjack_conformance"
+root = "Main"

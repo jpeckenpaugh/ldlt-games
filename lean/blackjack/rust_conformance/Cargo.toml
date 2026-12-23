@@ -1,0 +1,12 @@
+[package]
+name = "blackjack_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-blackjack = { path = "../../../crates/ldlt-blackjack" }
+ldlt-cards = { path = "../../../crates/ldlt-cards" }
+ldlt-rng = { path = "../../../crates/ldlt-rng" }

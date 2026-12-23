@@ -1,0 +1,11 @@
+[package]
+name = "spades_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-spades = { path = "../../../crates/ldlt-spades" }
+ldlt-cards = { path = "../../../crates/ldlt-cards" }

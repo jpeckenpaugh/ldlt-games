@@ -70,9 +70,10 @@ cargo test -p ldlt-mines --release -- --ignored
 
 ## Formal verification
 
-The `lean/` tree contains self-contained Lean 4 verification projects for all
-eight engines, each pinned to `leanprover/lean4:v4.37.1` via `lean-toolchain` and
-using Lean core without Mathlib:
+The `lean/` tree contains self-contained Lean 4 verification projects for every
+game engine and tabletop primitive crate, each pinned to
+`leanprover/lean4:v4.37.1` via `lean-toolchain` and using Lean core without
+Mathlib:
 
 | Engine | Lean project | Focus | Rust/Lean conformance |
 | --- | --- | --- | --- |
@@ -84,18 +85,29 @@ using Lean core without Mathlib:
 | `ldlt-color-cube` | `lean/color-cube/` | Cubie/facelet validity, colour conservation, move inverse/order laws, coordinates, notation, SplitMix/slice/scramble laws | 18 moves on 8 states, exhaustive move sequences lengths 1–3 (6,174 lines), coordinate/notation/scramble/observation fixtures |
 | `ldlt-checkers` | `lean/checkers/` | Board/piece invariants, geometry, mandatory captures, multi-jump continuation, crowning, counters/status/hash, legal move soundness/completeness | 10,240 ordered transitions, 8 traces, fixtures; perft initial depths 1–5: 7, 49, 302, 1,469, 7,361 |
 | `ldlt-chess` | `lean/chess/` | Board/piece bounds, unique kings, `StateInv`, legal move king safety, castling/en-passant/promotion/status, exact rejects | 19 FEN/default listings, 28 perft lines across 10 fixtures (initial depth 4 = 197,281; Kiwipete depth 3 = 97,862), 7 games, 11 apply cases, 3 exhaustive tree digests |
+| `ldlt-rng` | `lean/rng/` | SplitMix64 state/skip/determinism, bounded-sampling range and rejection invariants, golden vectors | 259-line report: raw streams, skip/state roll-backs, bounded specs, threshold/rejection corpus and sweep |
+| `ldlt-cards` | `lean/cards/` | Card/rank/suit encoding, set algebra and counts, deck validation/draw/remove, Fisher–Yates permutation and golden shuffles | 126-line report: cards, card sets, deck listings, validation errors, draw/remove, 13 shuffle runs |
+| `ldlt-dice` | `lean/dice/` | Face/count bounds, roll sums, scripted validation/no-advance/reset, golden rolls | 135-line report: constructors, validation, seeds, pool boundaries, scripted replay and reset |
+| `ldlt-solitaire` | `lean/solitaire/` | Tableau/foundation invariants, 52-card conservation, reject immutability, recycling, win lockout, golden deals/hashes | 211-line report: golden/corpus deals, legal actions, transcripts, rejects, recycle passes, 76-action win |
+| `ldlt-blackjack` | `lean/blackjack/` | Hand/ace value bounds, shoe conservation, settlement, rejection immutability, masked view, hash laws, golden states | 427-line report: RNG/shoe vectors, deals/hashes, S17/H17, double/natural/bust, reshuffles, 128-seed mask leak corpus, 1,000-seed digests |
+| `ldlt-euchre` | `lean/euchre/` | Bowers/effective suit and strength order, trick winner, follow-suit legality, scoring, legal ordering, reject immutability, hashes | 648-line report: golden seeds/permutations, exhaustive 24×4×4 rule vectors, bidding/discard paths, scripted hands, all-seat masked views |
+| `ldlt-poker` | `lean/poker/` | Evaluator order and best-five maximality, legal-action/cap laws, chip/street accounting, reject immutability, masked redaction, FNV laws | 260-line report: evaluator vectors, golden deals/hashes, betting/caps/all-in/refunds/split pot, rejects, masked views, 120-step session |
+| `ldlt-hearts` | `lean/hearts/` | Card conservation, follow-suit/hearts-broken/trick rules, scoring/moon and winner, reject immutability, masked-view privacy, hashes | 123-line report: golden deals/hashes, all pass directions and 286-move pass order, trick/play rules, moon/match end, scripted hand, masked views |
+| `ldlt-spades` | `lean/spades/` | Trick/bidding/contract laws, legal-move soundness/completeness, conservation, scoring/bags/nil, match end, reject immutability, masked views | 104-line report: golden deals/hashes, bidding/nil/ties, lead/follow/tricks, scoring/bags, match end, scripted hands for seeds 0/1/7/42, masked views |
+| `ldlt-cribbage` | `lean/cribbage/` | Scoring formulas/vectors, deal conservation, shuffle permutation spec, pegging count bounds, discard/crib sizes, view privacy, rejection immutability, hashes | 148-line report: golden deals/hashes, 20 scoring vectors, pegging/go/reset, show order/29-hand, match end, scripted hands, masked views |
 
-Core rule and invariant proofs are kernel-checked. The `ldlt-ttt` finite golden
-hash and minimax checks use `native_decide` as a documented finite-check
-boundary; the other seven projects have no `native_decide` or added axioms.
-Differential conformance is L2 evidence, not a machine-checked Rust refinement
-proof.
+Core rule and invariant proofs are kernel-checked. Documented finite
+`native_decide` boundaries remain for `ldlt-ttt`, `ldlt-blackjack`,
+`ldlt-euchre`, `ldlt-hearts`, and `ldlt-spades`; the other projects use no
+`native_decide` or added axioms. Differential conformance is L2 evidence, not a
+machine-checked Rust refinement proof. Per-project boundaries are recorded in
+[`lean/TRUST.md`](lean/TRUST.md).
 
 Run all proof builds, metadata guards, conformance checks, and standalone
 conformance lints from the repository root:
 
 ```sh
-make lean-check          # metadata guards + all eight engines
+make lean-check          # metadata guards + every Lean project
 make lean-check-ttt
 make lean-check-mines
 make lean-check-umpire

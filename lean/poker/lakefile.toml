@@ -1,0 +1,12 @@
+name = "ldlt_poker_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltPoker", "poker_conformance"]
+
+[[lean_lib]]
+name = "LdltPoker"
+moreLeanArgs = ["-j", "1", "-s", "8192"]
+
+[[lean_exe]]
+name = "poker_conformance"
+root = "Main"
+moreLeanArgs = ["-j", "1", "-s", "8192"]

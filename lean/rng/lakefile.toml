@@ -1,0 +1,10 @@
+name = "ldlt_rng_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltRng", "rng_conformance"]
+
+[[lean_lib]]
+name = "LdltRng"
+
+[[lean_exe]]
+name = "rng_conformance"
+root = "Main"

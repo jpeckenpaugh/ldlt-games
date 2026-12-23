@@ -7,9 +7,10 @@ CRATES := ldlt-chess ldlt-checkers ldlt-mines ldlt-color-cube \
           ldlt-solitaire ldlt-blackjack ldlt-euchre ldlt-poker \
           ldlt-hearts ldlt-spades ldlt-cribbage
 
-LEAN_ENGINES := ttt mines umpire theseus bym color-cube checkers chess
+LEAN_ENGINES := ttt mines umpire theseus bym color-cube checkers chess \
+                rng cards dice solitaire blackjack euchre poker hearts spades cribbage
 
-.PHONY: help check test lint fmt fmt-check clippy wasm package-check package-list lean-check lean-meta-check lean-toolchain-check lean-no-sorry lean-native-report lean-conformance-lint lean-report lean-check-ttt lean-check-mines lean-check-umpire lean-check-theseus lean-check-bym lean-check-color-cube lean-check-checkers lean-check-chess clean
+.PHONY: help check test lint fmt fmt-check clippy wasm package-check package-list lean-check lean-meta-check lean-toolchain-check lean-no-sorry lean-native-report lean-conformance-lint lean-report lean-check-ttt lean-check-mines lean-check-umpire lean-check-theseus lean-check-bym lean-check-color-cube lean-check-checkers lean-check-chess lean-check-rng lean-check-cards lean-check-dice lean-check-solitaire lean-check-blackjack lean-check-euchre lean-check-poker lean-check-hearts lean-check-spades lean-check-cribbage clean
 
 help:
 	@printf '%s\n' \
@@ -33,6 +34,16 @@ help:
 	  '  make lean-check-color-cube color-cube algebra/notation proofs + conformance' \
 	  '  make lean-check-checkers checkers rules/move proofs + perft conformance' \
 	  '  make lean-check-chess    chess rules/move proofs + perft conformance' \
+	  '  make lean-check-rng      rng SplitMix64/bounded sampling proofs + conformance' \
+	  '  make lean-check-cards    card/CardSet/Deck/shuffle proofs + conformance' \
+	  '  make lean-check-dice     dice/scripted rolls proofs + conformance' \
+	  '  make lean-check-solitaire solitaire rules/hash proofs + conformance' \
+	  '  make lean-check-blackjack blackjack hand/shoe/settlement proofs + conformance' \
+	  '  make lean-check-euchre   euchre rules/game/hash proofs + conformance' \
+	  '  make lean-check-poker    poker evaluator/game proofs + conformance' \
+	  '  make lean-check-hearts   hearts rules/scoring/view proofs + conformance' \
+	  '  make lean-check-spades   spades rules/scoring/view proofs + conformance' \
+	  '  make lean-check-cribbage cribbage scoring/shuffle/view proofs + conformance' \
 	  '  make clean          remove build artifacts'
 
 check: test lint lean-check lean-conformance-lint
@@ -64,7 +75,10 @@ package-check: package-list
 
 lean-check: lean-meta-check lean-check-ttt lean-check-mines lean-check-umpire \
 	     lean-check-theseus lean-check-bym lean-check-color-cube \
-	     lean-check-checkers lean-check-chess
+	     lean-check-checkers lean-check-chess lean-check-rng lean-check-cards \
+	     lean-check-dice lean-check-solitaire lean-check-blackjack \
+	     lean-check-euchre lean-check-poker lean-check-hearts \
+	     lean-check-spades lean-check-cribbage
 
 lean-toolchain-check:
 	@set -e; ref=$$(cat lean/ttt/lean-toolchain); \
@@ -150,6 +164,46 @@ lean-check-chess:
 	cd lean/chess && PATH="$$HOME/.elan/bin:$$PATH" lake build chess_conformance
 	./lean/chess/check_conformance.sh
 
+lean-check-rng:
+	cd lean/rng && PATH="$$HOME/.elan/bin:$$PATH" lake build rng_conformance
+	./lean/rng/check_conformance.sh
+
+lean-check-cards:
+	cd lean/cards && PATH="$$HOME/.elan/bin:$$PATH" lake build cards_conformance
+	./lean/cards/check_conformance.sh
+
+lean-check-dice:
+	cd lean/dice && PATH="$$HOME/.elan/bin:$$PATH" lake build dice_conformance
+	./lean/dice/check_conformance.sh
+
+lean-check-solitaire:
+	cd lean/solitaire && PATH="$$HOME/.elan/bin:$$PATH" lake build solitaire_conformance
+	./lean/solitaire/check_conformance.sh
+
+lean-check-blackjack:
+	cd lean/blackjack && PATH="$$HOME/.elan/bin:$$PATH" lake build blackjack_conformance
+	./lean/blackjack/check_conformance.sh
+
+lean-check-euchre:
+	cd lean/euchre && PATH="$$HOME/.elan/bin:$$PATH" lake build euchre_conformance
+	./lean/euchre/check_conformance.sh
+
+lean-check-poker:
+	cd lean/poker && PATH="$$HOME/.elan/bin:$$PATH" lake build poker_conformance
+	./lean/poker/check_conformance.sh
+
+lean-check-hearts:
+	cd lean/hearts && PATH="$$HOME/.elan/bin:$$PATH" lake build hearts_conformance
+	./lean/hearts/check_conformance.sh
+
+lean-check-spades:
+	cd lean/spades && PATH="$$HOME/.elan/bin:$$PATH" lake build spades_conformance
+	./lean/spades/check_conformance.sh
+
+lean-check-cribbage:
+	cd lean/cribbage && PATH="$$HOME/.elan/bin:$$PATH" lake build cribbage_conformance
+	./lean/cribbage/check_conformance.sh
+
 clean:
 	$(CARGO) clean
 	rm -rf lean/ttt/.lake lean/ttt/rust_conformance/target \
@@ -159,4 +213,14 @@ clean:
 	       lean/bym/.lake lean/bym/rust_conformance/target \
 	       lean/color-cube/.lake lean/color-cube/rust_conformance/target \
 	       lean/checkers/.lake lean/checkers/rust_conformance/target \
-	       lean/chess/.lake lean/chess/rust_conformance/target
+	       lean/chess/.lake lean/chess/rust_conformance/target \
+	       lean/rng/.lake lean/rng/rust_conformance/target \
+	       lean/cards/.lake lean/cards/rust_conformance/target \
+	       lean/dice/.lake lean/dice/rust_conformance/target \
+	       lean/solitaire/.lake lean/solitaire/rust_conformance/target \
+	       lean/blackjack/.lake lean/blackjack/rust_conformance/target \
+	       lean/euchre/.lake lean/euchre/rust_conformance/target \
+	       lean/poker/.lake lean/poker/rust_conformance/target \
+	       lean/hearts/.lake lean/hearts/rust_conformance/target \
+	       lean/spades/.lake lean/spades/rust_conformance/target \
+	       lean/cribbage/.lake lean/cribbage/rust_conformance/target

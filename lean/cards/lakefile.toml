@@ -1,0 +1,10 @@
+name = "ldlt_cards_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltCards", "cards_conformance"]
+
+[[lean_lib]]
+name = "LdltCards"
+
+[[lean_exe]]
+name = "cards_conformance"
+root = "Main"

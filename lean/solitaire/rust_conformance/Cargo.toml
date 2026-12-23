@@ -1,0 +1,12 @@
+[package]
+name = "solitaire_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-solitaire = { path = "../../../crates/ldlt-solitaire" }
+ldlt-cards = { path = "../../../crates/ldlt-cards" }
+ldlt-rng = { path = "../../../crates/ldlt-rng" }

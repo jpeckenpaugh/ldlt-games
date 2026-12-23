@@ -1,8 +1,9 @@
 # Lean 4 verification projects for `ldlt-games`
 
 This directory is the Lean 4 verification tree for the workspace. Every game
-engine crate has a self-contained project under `lean/<engine>/`, pinned to the
-same Lean toolchain and using Lean core without Mathlib.
+engine and tabletop primitive crate has a self-contained project under
+`lean/<engine>/`, pinned to the same Lean toolchain and using Lean core without
+Mathlib.
 
 ## Engine index
 
@@ -16,8 +17,18 @@ same Lean toolchain and using Lean core without Mathlib.
 | `ldlt-color-cube` | [`color-cube/`](color-cube/README.md) | `crates/ldlt-color-cube` | L2 |
 | `ldlt-checkers` | [`checkers/`](checkers/README.md) | `crates/ldlt-checkers` | L2 |
 | `ldlt-chess` | [`chess/`](chess/README.md) | `crates/ldlt-chess` | L2 |
+| `ldlt-rng` | [`rng/`](rng/README.md) | `crates/ldlt-rng` | L2 |
+| `ldlt-cards` | [`cards/`](cards/README.md) | `crates/ldlt-cards` | L2 |
+| `ldlt-dice` | [`dice/`](dice/README.md) | `crates/ldlt-dice` | L2 |
+| `ldlt-solitaire` | [`solitaire/`](solitaire/README.md) | `crates/ldlt-solitaire` | L2 |
+| `ldlt-blackjack` | [`blackjack/`](blackjack/README.md) | `crates/ldlt-blackjack` | L2 |
+| `ldlt-euchre` | [`euchre/`](euchre/README.md) | `crates/ldlt-euchre` | L2 |
+| `ldlt-poker` | [`poker/`](poker/README.md) | `crates/ldlt-poker` | L2 |
+| `ldlt-hearts` | [`hearts/`](hearts/README.md) | `crates/ldlt-hearts` | L2 |
+| `ldlt-spades` | [`spades/`](spades/README.md) | `crates/ldlt-spades` | L2 |
+| `ldlt-cribbage` | [`cribbage/`](cribbage/README.md) | `crates/ldlt-cribbage` | L2 |
 
-Each engine directory contains:
+Each project directory contains:
 
 - `lean-toolchain` — pinned to `leanprover/lean4:v4.37.1`
 - `lakefile.toml` — Lean library and conformance executable
@@ -35,8 +46,8 @@ Each engine directory contains:
 - **L3:** L2 plus a machine-checked refinement/bridge to Rust source or a
   generated implementation.
 
-All eight engines currently target L1 + L2 (plus `ldlt-ttt`'s minimax draw
-theorem). No engine currently claims L3. Differential conformance is strong
+All eighteen projects currently target L1 + L2 (plus `ldlt-ttt`'s minimax draw
+theorem). No project currently claims L3. Differential conformance is strong
 evidence but is not a refinement theorem.
 
 See [`TRUST.md`](TRUST.md) for the central trust-boundary and non-goal matrix,
@@ -47,7 +58,7 @@ and [`LESSONS.md`](LESSONS.md) for the retrospective and roadmap.
 From the repository root:
 
 ```sh
-make lean-check                 # metadata checks + all eight proof/conformance projects
+make lean-check                 # metadata checks + all eighteen proof/conformance projects
 make lean-check-ttt
 make lean-check-mines
 make lean-check-umpire
@@ -56,6 +67,16 @@ make lean-check-bym
 make lean-check-color-cube
 make lean-check-checkers
 make lean-check-chess
+make lean-check-rng
+make lean-check-cards
+make lean-check-dice
+make lean-check-solitaire
+make lean-check-blackjack
+make lean-check-euchre
+make lean-check-poker
+make lean-check-hearts
+make lean-check-spades
+make lean-check-cribbage
 make lean-conformance-lint      # fmt + clippy on all standalone Rust conformance packages
 make lean-meta-check            # toolchain consistency + no sorry/admit guard + native_decide report
 make lean-report                # write target/lean-report/ summary + Lean source archive

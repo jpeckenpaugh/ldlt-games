@@ -1,0 +1,10 @@
+name = "ldlt_dice_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltDice", "dice_conformance"]
+
+[[lean_lib]]
+name = "LdltDice"
+
+[[lean_exe]]
+name = "dice_conformance"
+root = "Main"

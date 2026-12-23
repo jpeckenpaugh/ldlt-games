@@ -1,0 +1,10 @@
+name = "ldlt_cribbage_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltCribbage", "cribbage_conformance"]
+
+[[lean_lib]]
+name = "LdltCribbage"
+
+[[lean_exe]]
+name = "cribbage_conformance"
+root = "Main"

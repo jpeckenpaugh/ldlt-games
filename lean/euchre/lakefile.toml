@@ -1,0 +1,10 @@
+name = "ldlt_euchre_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltEuchre", "euchre_conformance"]
+
+[[lean_lib]]
+name = "LdltEuchre"
+
+[[lean_exe]]
+name = "euchre_conformance"
+root = "Main"

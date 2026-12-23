@@ -1,0 +1,10 @@
+name = "ldlt_hearts_proofs"
+version = "0.1.0"
+defaultTargets = ["LdltHearts", "hearts_conformance"]
+
+[[lean_lib]]
+name = "LdltHearts"
+
+[[lean_exe]]
+name = "hearts_conformance"
+root = "Main"

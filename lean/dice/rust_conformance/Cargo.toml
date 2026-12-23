@@ -1,0 +1,11 @@
+[package]
+name = "dice_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-dice = { path = "../../../crates/ldlt-dice" }
+ldlt-rng = { path = "../../../crates/ldlt-rng" }

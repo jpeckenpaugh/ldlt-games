@@ -1,0 +1,11 @@
+[package]
+name = "poker_conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ldlt-poker = { path = "../../../crates/ldlt-poker" }
+ldlt-cards = { path = "../../../crates/ldlt-cards" }
